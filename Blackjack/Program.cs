@@ -207,6 +207,18 @@ do
         // Ask if they want more cards
         bool wantCard = true;
 
+        // Two Aces counted as 11 go over 21 (the player's score stays at 0)
+        if (totalScore > 21)
+        {
+            Console.ForegroundColor = ConsoleColor.DarkRed;
+            Console.WriteLine("!!! BUSTED! You went over 21! !!!");
+            Console.ResetColor();
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine($"Player {player} - Final score: 0\n");
+            Console.ResetColor();
+            busted = true;
+        }
+
         while (wantCard && totalScore < 21)
         {
             string response = "";
